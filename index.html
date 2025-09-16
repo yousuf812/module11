@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todo</title>
+</head>
+<body>
+    <h1>Project todo Application</h1>
+
+
+    <script>
+let students =[];
+let idCounter = 1;
+function addStudent (name, marks){
+    let grade;
+    if(marks>=80){
+        grade ="A+";
+    }else if(marks>=70){
+       grade ="A" ;
+    }else if(marks>=60){
+        grade = "B"
+    }else{
+        grade = "F";
+    }
+
+    let student ={
+        id:idCounter++,
+        name:name,
+        marks: marks,
+        grade:grade
+    }
+    student.push(student);
+    return student;
+}
+//  find single student by id
+function findStudent(id){
+    let result;
+    switch(true){
+        case students.length ===0:
+            result ="No result found";
+            break;
+            dafault:
+            result =students.find(s=>s.id===id) || "student not found";
+    }
+    return result;
+}
+
+//  for loop show all student
+function showStudents(){
+    console.log("---------student list---------");
+    for(let i=0; i<students.length; i++){
+        console.log(`${students[i].id} ${students[i].name} marks: ${students[i].marks} ${students[i].grade}`);
+    }
+}
+showStudents();
+
+//  total marks
+
+function totalMarks(){
+    let i =0;
+    let total=0;
+    while(i<student.length){
+        total+=students[i].marks;
+        i++;
+    }
+    return total;
+}
+totalMarks();
+
+function showMessage(){
+    let printed=false;
+    do{
+        console.log("welcome to student grade management system");
+        printed=true;
+    }while(!printed);
+}
+showMessage();
+
+//  students details
+function showStudentDetails(student){
+    console.log("student details");
+    for(let key in student){
+        console.log(`$(key): $(student[key])`);
+    }
+}
+showStudentDetails(student);
+addStudent("asad", 85);
+addStudent("karim, 90");
+addStudent('rafi', 30);
+showStudentDetails(student[0]);
+
+let deleteStudent = function(id){
+    let index = students.findIndex(s=>s.id);
+    if(index !==-1){
+        students.splice(index, 1)
+        return "student delete successfully"
+    }else{
+        return " student not found";
+    }
+}
+
+//  average marks
+let averageMarks = ()=>{
+    if(students.length ===0){
+        return 0;
+        return totalMarks()/ students.length;
+    }
+}
+  </script>
+</body>
+</html>
